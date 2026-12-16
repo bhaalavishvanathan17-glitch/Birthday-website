@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="35%" r="75%">
+      <stop offset="0%" stop-color="#174d2c"/>
+      <stop offset="55%" stop-color="#072112"/>
+      <stop offset="100%" stop-color="#020804"/>
+    </radialGradient>
+    <radialGradient id="bokeh" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF2B2" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#FFD75A" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFD75A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE99A" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#00D936" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#sky)"/>
+  <circle cx="200" cy="180" r="140" fill="url(#glow)" opacity="0.45"/>
+  <!-- Bokeh fairy lights -->
+  <circle cx="65" cy="70" r="24" fill="url(#bokeh)"/>
+  <circle cx="130" cy="52" r="18" fill="url(#bokeh)"/>
+  <circle cx="215" cy="64" r="28" fill="url(#bokeh)"/>
+  <circle cx="305" cy="56" r="22" fill="url(#bokeh)"/>
+  <circle cx="350" cy="95" r="16" fill="url(#bokeh)"/>
+  <circle cx="90" cy="128" r="14" fill="url(#bokeh)"/>
+  <circle cx="265" cy="115" r="20" fill="url(#bokeh)"/>
+  <circle cx="170" cy="108" r="12" fill="url(#bokeh)"/>
+  <circle cx="330" cy="160" r="15" fill="url(#bokeh)"/>
+  <!-- Hanging string lights -->
+  <path d="M-10,45 Q110,115 210,75 T410,60" fill="none" stroke="#c89d3c" stroke-width="1.6" opacity="0.8"/>
+  <path d="M-10,95 Q130,50 260,95 T410,80" fill="none" stroke="#c89d3c" stroke-width="1.2" opacity="0.65"/>
+  <g fill="#FFF5C8">
+    <circle cx="48" cy="74" r="4"/><circle cx="108" cy="93" r="4.5"/><circle cx="170" cy="87" r="4"/>
+    <circle cx="235" cy="70" r="4.5"/><circle cx="305" cy="67" r="4"/><circle cx="368" cy="66" r="4"/>
+    <circle cx="72" cy="74" r="3.5"/><circle cx="145" cy="73" r="3.5"/><circle cx="275" cy="96" r="3.5"/>
+  </g>
+  <!-- Garden trees silhouette -->
+  <path d="M0,400 L0,250 Q45,210 85,255 Q120,235 140,295 L140,400 Z" fill="#031108"/>
+  <path d="M270,400 L270,275 Q315,215 360,245 Q385,230 400,260 L400,400 Z" fill="#031108"/>
+  <!-- Two friends silhouettes -->
+  <g fill="#05130a">
+    <circle cx="168" cy="242" r="18"/>
+    <path d="M142,390 L147,285 Q150,264 168,264 Q186,264 190,285 L195,390 Z"/>
+    <circle cx="228" cy="247" r="17"/>
+    <path d="M203,390 L208,288 Q211,268 228,268 Q245,268 249,288 L254,390 Z"/>
+    <path d="M185,295 Q198,285 212,295" fill="none" stroke="#05130a" stroke-width="11" stroke-linecap="round"/>
+  </g>
+  <!-- Warm rim glow on silhouettes -->
+  <path d="M153,234 A18,18 0 0,1 183,234" fill="none" stroke="#FFD75A" stroke-width="1.5" opacity="0.65"/>
+  <path d="M214,239 A17,17 0 0,1 242,239" fill="none" stroke="#FFD75A" stroke-width="1.5" opacity="0.65"/>
+  <!-- Floating fireflies -->
+  <g fill="#FFE99A">
+    <circle cx="120" cy="210" r="2.2"/><circle cx="280" cy="220" r="2"/><circle cx="198" cy="185" r="2.5"/>
+    <circle cx="148" cy="175" r="1.8"/><circle cx="250" cy="170" r="2.2"/><circle cx="80" cy="300" r="2"/>
+  </g>
+</svg>
