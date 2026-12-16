@@ -4,6 +4,7 @@ import { initMusicPlayer } from './audio.js';
 import { initAmbientParticles } from './particles.js';
 import { initFireworks } from './fireworks.js';
 import { initModals } from './modals.js';
+import { initScrollAnimations } from './scroll.js';
 
 function applyConfiguration(config) {
   const setText = (id, value) => {
@@ -93,26 +94,34 @@ function renderPolaroids(config, openMemories) {
   });
 }
 
-function initNavigation(modals, player) {
+function initNavigation(player) {
   const links = document.querySelectorAll('.nav-link');
+  const sectionTargets = {
+    home: 'home',
+    memories: 'memories-section',
+    letter: 'letter-section',
+    surprise: 'surprise-section',
+    music: 'music-section',
+    'for-you': 'celebrate-section'
+  };
+
   links.forEach((link) => {
     link.addEventListener('click', (e) => {
       links.forEach((l) => l.classList.remove('is-active'));
       link.classList.add('is-active');
 
       const nav = link.dataset.nav;
-      if (nav === 'letter') {
+      const targetId = sectionTargets[nav];
+      const targetEl = targetId ? document.getElementById(targetId) : null;
+      if (targetEl) {
         e.preventDefault();
-        modals.openLetter();
-      } else if (nav === 'memories') {
-        e.preventDefault();
-        document.getElementById('memories-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      } else if (nav === 'surprise') {
-        e.preventDefault();
-        modals.openSurprise();
-      } else if (nav === 'music') {
-        e.preventDefault();
-        document.getElementById('music-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        targetEl.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+
+      if (nav === 'music') {
         player.togglePlay();
       }
     });
@@ -150,6 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFireworks();
   const modals = initModals(BIRTHDAY_CONFIG);
   renderPolaroids(BIRTHDAY_CONFIG, modals.openMemories);
-  initNavigation(modals, player);
+  initNavigation(player);
+  initScrollAnimations();
   initSubtleParallax();
 });

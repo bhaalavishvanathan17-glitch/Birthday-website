@@ -46,8 +46,11 @@ export function initFireworks() {
 
   let timer = 0;
   function loop() {
-    ctx.fillStyle = 'rgba(3, 14, 7, 0.22)';
+    ctx.save();
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
     ctx.fillRect(0, 0, w, h);
+    ctx.restore();
 
     timer++;
     if (timer % 75 === 0) {
@@ -87,6 +90,10 @@ export function initFireworks() {
     spawnBurst(e.clientX - rect.left, e.clientY - rect.top, 52);
   });
   window.addEventListener('resize', resize, { passive: true });
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(() => resize());
+    ro.observe(card);
+  }
 }
 
 export function launchSurpriseConfetti() {

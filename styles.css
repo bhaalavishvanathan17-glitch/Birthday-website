@@ -25,22 +25,21 @@
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
   background-color: var(--bg-deep);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
   color: var(--cream);
   font-family: var(--font-sans);
   background:
-    radial-gradient(ellipse 55% 42% at 18% 24%, rgba(16, 84, 38, 0.42) 0%, transparent 70%),
-    radial-gradient(ellipse 50% 40% at 84% 22%, rgba(18, 92, 42, 0.38) 0%, transparent 70%),
-    radial-gradient(ellipse 65% 50% at 50% 18%, rgba(255, 215, 90, 0.09) 0%, transparent 65%),
-    radial-gradient(ellipse 90% 60% at 50% 90%, rgba(0, 32, 14, 0.72) 0%, transparent 75%),
-    linear-gradient(180deg, #020803 0%, #011307 48%, #020904 100%);
+    radial-gradient(ellipse 55% 42% at 18% 24%, rgba(16, 84, 38, 0.22) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 84% 22%, rgba(18, 92, 42, 0.2) 0%, transparent 70%),
+    radial-gradient(ellipse 65% 50% at 50% 18%, rgba(255, 215, 90, 0.05) 0%, transparent 65%),
+    radial-gradient(ellipse 90% 60% at 50% 90%, rgba(0, 32, 14, 0.36) 0%, transparent 75%),
+    linear-gradient(180deg, rgba(2, 8, 3, 0.94) 0%, rgba(1, 19, 7, 0.88) 48%, rgba(2, 9, 4, 0.94) 100%);
 }
 
 img {
@@ -73,6 +72,7 @@ button {
   height: 100%;
   pointer-events: none;
   z-index: 1;
+  opacity: 0.5;
 }
 
 .ambient-corners {
@@ -88,7 +88,7 @@ button {
   top: -6px;
   width: clamp(210px, 28vw, 410px);
   height: auto;
-  opacity: 0.92;
+  opacity: 0.55;
 }
 
 .corner-garland--left {
@@ -129,7 +129,6 @@ button {
   max-width: 1400px;
   margin: 0 auto;
   padding: 10px 22px 18px;
-  overflow-x: hidden;
 }
 
 /* =========================================================
@@ -283,8 +282,8 @@ button {
   grid-template-columns: 1.02fr 1.24fr 0.96fr;
   align-items: center;
   gap: 10px;
-  padding: 10px 0 8px;
-  min-height: 390px;
+  padding: 16px 0 24px;
+  min-height: calc(100svh - 72px);
 }
 
 .hero-roses {
@@ -347,13 +346,13 @@ button {
   justify-content: center;
   align-items: flex-end;
   position: relative;
-  z-index: 3;
+  z-index: 2;
   animation: fadeUpScale 1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .cake-stage {
   position: relative;
-  width: min(100%, 360px);
+  width: min(100%, 560px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -362,7 +361,7 @@ button {
 .cake-glow-aura {
   position: absolute;
   inset: 12% 8% 15%;
-  border-radius: 50%;
+  border-radius: 60%;
   background: radial-gradient(circle, rgba(255, 215, 90, 0.34) 0%, rgba(0, 217, 54, 0.16) 48%, transparent 72%);
   filter: blur(18px);
   animation: gentlePulse 4s ease-in-out infinite;
@@ -372,7 +371,7 @@ button {
 .cake-heart-swirl {
   position: absolute;
   width: 112%;
-  top: 2%;
+  top: 3%;
   left: -4%;
   z-index: 1;
   pointer-events: none;
@@ -694,67 +693,103 @@ button {
 }
 
 /* =========================================================
-   BENTO CARDS GRID (2 ROWS x 3 COLUMNS)
+   SEPARATE CARD SECTIONS (ORDERED ONE BY ONE)
    ========================================================= */
-.bento-grid {
+.card-sections {
   position: relative;
   z-index: 4;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.card-section {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 0;
+  margin: 0 auto;
+  scroll-margin-top: 0;
 }
 
 .luxury-card {
   position: relative;
   overflow: hidden;
-  border-radius: 18px;
-  padding: 44px 18px 18px;
-  min-height: 226px;
+  width: min(100%, 1240px);
+  border-radius: 24px;
+  padding: 78px 48px 50px;
+  min-height: calc(100svh - 52px);
   display: flex;
   flex-direction: column;
   justify-content: center;
   background:
-    radial-gradient(ellipse 75% 65% at 50% 35%, rgba(11, 58, 26, 0.48) 0%, rgba(2, 16, 7, 0.92) 78%),
-    #020c05;
-  border: 1px solid rgba(255, 215, 90, 0.46);
+    radial-gradient(ellipse 75% 65% at 50% 35%, rgba(11, 58, 26, 0.2) 0%, rgba(2, 16, 7, 0.38) 78%);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 215, 90, 0.42);
   box-shadow:
-    0 14px 32px rgba(0, 0, 0, 0.72),
-    0 0 18px rgba(0, 217, 54, 0.14),
-    inset 0 0 24px rgba(0, 217, 54, 0.08),
-    inset 0 1px 0 rgba(255, 233, 154, 0.25);
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    0 14px 32px rgba(0, 0, 0, 0.48),
+    0 0 18px rgba(0, 217, 54, 0.1),
+    inset 0 0 24px rgba(0, 217, 54, 0.06),
+    inset 0 1px 0 rgba(255, 233, 154, 0.22);
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Golden light sweep on scroll reveal */
+.luxury-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 233, 154, 0.09) 48%,
+    rgba(255, 215, 90, 0.16) 50%,
+    rgba(255, 233, 154, 0.06) 52%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.card-section.is-visible .luxury-card::after {
+  animation: cardShimmerSweep 1.25s 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .luxury-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   border-color: rgba(255, 215, 90, 0.78);
   box-shadow:
-    0 18px 36px rgba(0, 0, 0, 0.8),
-    0 0 26px rgba(255, 215, 90, 0.2),
-    0 0 32px rgba(0, 217, 54, 0.22);
+    0 20px 42px rgba(0, 0, 0, 0.82),
+    0 0 28px rgba(255, 215, 90, 0.22),
+    0 0 36px rgba(0, 217, 54, 0.24);
 }
 
 /* Emerald Satin Ribbon Card Header */
 .emerald-ribbon-header {
   position: absolute;
-  top: 10px;
+  top: 16px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 4;
+  z-index: 5;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 5px 24px;
+  gap: 8px;
+  padding: 6px 28px;
   white-space: nowrap;
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 600;
-  font-size: 1.05rem;
+  font-size: 1.12rem;
   color: var(--cream);
   background: linear-gradient(180deg, #167a3a 0%, #09441e 55%, #052b12 100%);
   border: 1px solid rgba(255, 215, 90, 0.65);
-  border-radius: 5px;
+  border-radius: 6px;
   box-shadow: 0 5px 14px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
@@ -767,11 +802,11 @@ button {
 /* Corner Roses Inside Cards */
 .card-roses {
   position: absolute;
-  bottom: -14px;
-  width: 82px;
+  bottom: -16px;
+  width: clamp(96px, 10vw, 134px);
   pointer-events: none;
   z-index: 2;
-  opacity: 0.92;
+  opacity: 0.78;
 }
 
 .card-roses--bl {
@@ -785,6 +820,110 @@ button {
 }
 
 /* =========================================================
+   SCROLL REVEAL ANIMATIONS & TRANSITIONS
+   ========================================================= */
+.scroll-reveal {
+  --scroll-offset: 0;
+  --scroll-abs: 0;
+  opacity: calc(1 - var(--scroll-abs) * 0.88);
+  transform: translate3d(0, calc(var(--scroll-offset) * 44px), 0)
+    scale(calc(1 - var(--scroll-abs) * 0.06));
+  will-change: opacity, transform;
+}
+
+.card-section .emerald-ribbon-header {
+  opacity: 0;
+  transform: translate(-50%, -14px);
+  transition:
+    opacity 0.65s 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-section.is-visible .emerald-ribbon-header {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.card-section .clock-showcase,
+.card-section .envelope-visual,
+.card-section .giftbox-stage,
+.card-section .vinyl-wrap,
+.card-section .celebrate-title {
+  opacity: 0;
+  transform: translateY(20px) scale(0.94);
+  transition:
+    opacity 0.72s 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-section.is-visible .clock-showcase,
+.card-section.is-visible .envelope-visual,
+.card-section.is-visible .giftbox-stage,
+.card-section.is-visible .vinyl-wrap,
+.card-section.is-visible .celebrate-title {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.card-section .countdown-boxes,
+.card-section .card-script-caption,
+.card-section .gold-pill-btn,
+.card-section .secret-surprise-copy,
+.card-section .player-info-col,
+.card-section .celebrate-subtitle,
+.card-section .memories-layout .dark-gold-pill-btn {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.72s 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-section.is-visible .countdown-boxes,
+.card-section.is-visible .card-script-caption,
+.card-section.is-visible .gold-pill-btn,
+.card-section.is-visible .secret-surprise-copy,
+.card-section.is-visible .player-info-col,
+.card-section.is-visible .celebrate-subtitle,
+.card-section.is-visible .memories-layout .dark-gold-pill-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card-section .polaroid-card {
+  opacity: 0;
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease;
+}
+
+.card-section:not(.is-visible) .polaroid-card:nth-child(1) {
+  transform: translateY(24px) rotate(-8deg) scale(0.94);
+}
+
+.card-section:not(.is-visible) .polaroid-card:nth-child(2) {
+  transform: translateY(28px) rotate(0deg) scale(0.94);
+}
+
+.card-section:not(.is-visible) .polaroid-card:nth-child(3) {
+  transform: translateY(24px) rotate(8deg) scale(0.94);
+}
+
+.card-section.is-visible .polaroid-card {
+  opacity: 1;
+}
+
+.card-section.is-visible .polaroid-card:nth-child(1) { transition-delay: 0.18s; }
+.card-section.is-visible .polaroid-card:nth-child(2) { transition-delay: 0.3s; }
+.card-section.is-visible .polaroid-card:nth-child(3) { transition-delay: 0.42s; }
+
+/* Once revealed, hover remains snappy */
+.card-section.is-visible .polaroid-card:hover {
+  transition-delay: 0s;
+}
+
+/* =========================================================
    CARD 1: COUNTDOWN
    ========================================================= */
 .countdown-layout {
@@ -793,12 +932,12 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: clamp(24px, 4.5vw, 56px);
 }
 
 .clock-showcase {
   position: relative;
-  flex: 0 0 104px;
+  flex: 0 0 184px;
   display: grid;
   place-items: center;
 }
@@ -813,7 +952,7 @@ button {
 
 .clock-img {
   position: relative;
-  width: 104px;
+  width: 184px;
   height: auto;
   filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.8));
   animation: gentleTick 4s ease-in-out infinite;
@@ -822,15 +961,15 @@ button {
 .countdown-boxes {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 16px;
 }
 
 .cd-box {
-  width: 66px;
-  padding: 14px 4px 12px;
-  border-radius: 12px;
+  width: 122px;
+  padding: 24px 8px 20px;
+  border-radius: 16px;
   text-align: center;
-  background: linear-gradient(180deg, rgba(8, 38, 17, 0.86) 0%, rgba(2, 13, 6, 0.96) 100%);
+  background: linear-gradient(180deg, rgba(8, 38, 17, 0.65) 0%, rgba(2, 13, 6, 0.78) 100%);
   border: 1.5px solid rgba(0, 217, 54, 0.72);
   box-shadow:
     0 0 14px rgba(0, 217, 54, 0.25),
@@ -840,7 +979,7 @@ button {
 .cd-num {
   display: block;
   font-family: var(--font-sans);
-  font-size: 1.78rem;
+  font-size: 2.9rem;
   font-weight: 700;
   line-height: 1.05;
   color: var(--gold-light);
@@ -854,16 +993,16 @@ button {
 
 .cd-label {
   display: block;
-  margin-top: 5px;
-  font-size: 0.62rem;
-  letter-spacing: 0.12em;
+  margin-top: 8px;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
   font-weight: 600;
   color: rgba(255, 248, 232, 0.76);
 }
 
 .cd-divider {
   width: 1px;
-  height: 44px;
+  height: 70px;
   background: linear-gradient(180deg, transparent, rgba(255, 215, 90, 0.55), transparent);
 }
 
@@ -886,7 +1025,7 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 20px;
 }
 
 .envelope-visual {
@@ -902,9 +1041,9 @@ button {
 
 .envelope-body {
   position: relative;
-  width: 146px;
-  height: 92px;
-  border-radius: 7px;
+  width: 248px;
+  height: 156px;
+  border-radius: 12px;
   background: linear-gradient(145deg, #f8e9c1 0%, #e5c685 55%, #cfab63 100%);
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.7), 0 0 18px rgba(255, 215, 90, 0.2);
   overflow: hidden;
@@ -916,7 +1055,7 @@ button {
   top: 0;
   left: 0;
   right: 0;
-  height: 54px;
+  height: 92px;
   background: linear-gradient(180deg, #fff1ca 0%, #dfb971 100%);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   box-shadow: 0 4px 8px rgba(68, 43, 6, 0.28);
@@ -945,7 +1084,7 @@ button {
   bottom: 0;
   left: 0;
   right: 0;
-  height: 52px;
+  height: 86px;
   background: linear-gradient(0deg, #cfa55a 0%, #efd599 100%);
   clip-path: polygon(0 100%, 50% 0, 100% 100%);
   z-index: 2;
@@ -955,8 +1094,8 @@ button {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 30px;
-  height: 28px;
+  width: 46px;
+  height: 44px;
   transform: translate(-50%, -42%);
   z-index: 4;
   filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.5));
@@ -965,22 +1104,22 @@ button {
 .card-script-caption {
   margin: 0;
   font-family: var(--font-hand);
-  font-size: 1.05rem;
-  color: rgba(255, 248, 232, 0.9);
+  font-size: 1.52rem;
+  color: rgba(255, 248, 232, 0.92);
 }
 
 .gold-pill-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 7px 22px;
+  gap: 10px;
+  padding: 12px 34px;
   border-radius: 999px;
   border: 1px solid rgba(255, 240, 185, 0.85);
   background: linear-gradient(180deg, #ffe797 0%, #dfb044 55%, #b88222 100%);
   color: #1c1202;
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 0.98rem;
+  font-size: 1.15rem;
   box-shadow: 0 4px 16px rgba(255, 215, 90, 0.35);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
@@ -1018,20 +1157,21 @@ button {
   z-index: 3;
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 0 8px;
+  gap: clamp(24px, 4.5vw, 52px);
+  width: min(100%, 760px);
+  margin: 0 auto;
 }
 
 .vinyl-wrap {
-  flex: 0 0 108px;
+  flex: 0 0 186px;
   display: grid;
   place-items: center;
 }
 
 .vinyl-disc {
   position: relative;
-  width: 106px;
-  height: 106px;
+  width: 184px;
+  height: 184px;
   border-radius: 50%;
   background:
     radial-gradient(circle, #0e0e0e 0%, #171717 34%, #090909 58%, #1e1e1e 76%, #0a0a0a 100%);
@@ -1077,21 +1217,21 @@ button {
 
 .vinyl-label {
   position: relative;
-  width: 36px;
-  height: 36px;
+  width: 58px;
+  height: 58px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #ffe99a, #d19b30);
   display: grid;
   place-items: center;
   color: #211402;
-  font-size: 0.95rem;
+  font-size: 1.35rem;
   box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.6);
 }
 
 .vinyl-spindle {
   position: absolute;
-  width: 7px;
-  height: 7px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   background: #060906;
   border: 1px solid rgba(255, 233, 154, 0.5);
@@ -1105,7 +1245,7 @@ button {
 .track-title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 1.05rem;
+  font-size: 1.55rem;
   font-weight: 700;
   color: var(--cream);
   white-space: nowrap;
@@ -1114,9 +1254,9 @@ button {
 }
 
 .track-subtitle {
-  margin: 2px 0 8px;
+  margin: 4px 0 16px;
   font-family: var(--font-hand);
-  font-size: 0.96rem;
+  font-size: 1.28rem;
   color: var(--gold-light);
 }
 
@@ -1233,12 +1373,12 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: clamp(26px, 5vw, 60px);
 }
 
 .giftbox-stage {
   position: relative;
-  flex: 0 0 144px;
+  flex: 0 0 232px;
   display: grid;
   place-items: center;
 }
@@ -1246,8 +1386,8 @@ button {
 .magic-ring {
   position: absolute;
   bottom: 4px;
-  width: 132px;
-  height: 38px;
+  width: 210px;
+  height: 54px;
   border-radius: 50%;
   border: 1.5px solid rgba(255, 215, 90, 0.7);
   background: radial-gradient(ellipse at center, rgba(255, 215, 90, 0.35), transparent 70%);
@@ -1257,7 +1397,7 @@ button {
 
 .giftbox-img {
   position: relative;
-  width: 142px;
+  width: 226px;
   height: auto;
   filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.85));
   transition: transform 0.35s ease;
@@ -1271,13 +1411,13 @@ button {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
+  gap: 20px;
 }
 
 .secret-prompt {
   margin: 0;
   font-family: var(--font-hand);
-  font-size: 1.18rem;
+  font-size: 1.75rem;
   line-height: 1.25;
   color: var(--cream);
 }
@@ -1287,14 +1427,14 @@ button {
   overflow: hidden;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 18px;
+  gap: 10px;
+  padding: 13px 30px;
   border-radius: 999px;
   font-family: var(--font-serif);
-  font-size: 0.96rem;
+  font-size: 1.12rem;
   font-weight: 600;
   color: var(--cream);
-  background: linear-gradient(180deg, rgba(16, 62, 30, 0.9) 0%, rgba(3, 18, 8, 0.96) 100%);
+  background: linear-gradient(180deg, rgba(16, 62, 30, 0.85) 0%, rgba(3, 18, 8, 0.92) 100%);
   border: 1.4px solid rgba(255, 215, 90, 0.8);
   box-shadow: 0 0 16px rgba(255, 215, 90, 0.28), inset 0 1px 0 rgba(255, 233, 154, 0.28);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -1306,8 +1446,8 @@ button {
 }
 
 .dark-gold-pill-btn--sm {
-  padding: 7px 18px;
-  font-size: 0.92rem;
+  padding: 11px 28px;
+  font-size: 1.06rem;
 }
 
 /* =========================================================
@@ -1319,22 +1459,22 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 28px;
 }
 
 .polaroid-row {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: clamp(18px, 3.6vw, 40px);
 }
 
 .polaroid-card {
   position: relative;
-  width: 96px;
-  padding: 6px 6px 8px;
+  width: 214px;
+  padding: 11px 11px 14px;
   border: 0;
-  border-radius: 3px;
+  border-radius: 5px;
   background: linear-gradient(180deg, #fffdf7 0%, #efe7d6 100%);
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.72);
   text-align: center;
@@ -1344,10 +1484,10 @@ button {
 .polaroid-card::before {
   content: '';
   position: absolute;
-  top: -7px;
+  top: -8px;
   left: 50%;
-  width: 30px;
-  height: 11px;
+  width: 42px;
+  height: 14px;
   transform: translateX(-50%) rotate(-3deg);
   background: rgba(232, 188, 96, 0.78);
   border-radius: 1px;
@@ -1355,7 +1495,7 @@ button {
 }
 
 .polaroid-card:nth-child(1) { transform: rotate(-4deg); }
-.polaroid-card:nth-child(2) { transform: translateY(-4px) rotate(1deg); }
+.polaroid-card:nth-child(2) { transform: translateY(-6px) rotate(1deg); }
 .polaroid-card:nth-child(3) { transform: rotate(4deg); }
 
 .polaroid-card:hover {
@@ -1368,15 +1508,15 @@ button {
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  border-radius: 1px;
+  border-radius: 2px;
   background: #082011;
 }
 
 .polaroid-card span {
   display: block;
-  margin-top: 5px;
+  margin-top: 9px;
   font-family: var(--font-hand);
-  font-size: 0.78rem;
+  font-size: 1.15rem;
   font-weight: 700;
   color: #211505;
 }
@@ -1385,9 +1525,8 @@ button {
    CARD 6: LET'S CELEBRATE (FIREWORKS)
    ========================================================= */
 .luxury-card--celebrate {
-  padding: 0;
   cursor: pointer;
-  background: radial-gradient(ellipse at 50% 35%, #12361e 0%, #06140b 58%, #020803 100%);
+  background: radial-gradient(ellipse at 50% 35%, rgba(18, 54, 30, 0.24) 0%, rgba(6, 20, 11, 0.42) 65%, rgba(2, 8, 3, 0.48) 100%);
 }
 
 #fireworks-canvas {
@@ -1403,23 +1542,24 @@ button {
   bottom: 0;
   left: 0;
   width: 100%;
-  height: 54px;
+  height: 108px;
   z-index: 2;
   pointer-events: none;
+  opacity: 0.78;
 }
 
 .celebrate-overlay {
   position: relative;
   z-index: 3;
   text-align: center;
-  padding: 22px 18px;
+  padding: 0;
   pointer-events: none;
 }
 
 .celebrate-title {
   margin: 0;
   font-family: var(--font-script);
-  font-size: clamp(2.1rem, 2.9vw, 2.65rem);
+  font-size: clamp(3.1rem, 5.8vw, 4.7rem);
   font-weight: 400;
   background: linear-gradient(180deg, #fff6cf 0%, #ffd75a 55%, #cf9527 100%);
   -webkit-background-clip: text;
@@ -1429,9 +1569,9 @@ button {
 }
 
 .celebrate-subtitle {
-  margin: 4px 0 0;
+  margin: 12px 0 0;
   font-family: var(--font-hand);
-  font-size: 1.08rem;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
   color: var(--cream);
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
 }
@@ -1883,6 +2023,11 @@ button {
   50% { transform: translate(14px, -16px) rotate(8deg); }
 }
 
+@keyframes cardShimmerSweep {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
 @keyframes butterflyDrift2 {
   0%, 100% { transform: translate(0, 0) rotate(5deg); }
   50% { transform: translate(-12px, -14px) rotate(-7deg); }
@@ -1892,8 +2037,12 @@ button {
    RESPONSIVE DESIGN (TABLET & MOBILE)
    ========================================================= */
 @media (max-width: 1120px) {
-  .bento-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .card-section {
+    width: 100%;
+  }
+
+  .luxury-card {
+    width: 100%;
   }
 
   .hero-section {
@@ -1933,6 +2082,7 @@ button {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
     padding-top: 14px;
+    min-height: calc(100svh - 96px);
   }
 
   .hero-center-col {
@@ -1955,8 +2105,41 @@ button {
     width: min(76%, 260px);
   }
 
-  .bento-grid {
-    grid-template-columns: minmax(0, 1fr);
+  .card-section {
+    width: 100%;
+    min-height: 100svh;
+    padding: 18px 0;
+  }
+
+  .luxury-card {
+    padding: 68px 28px 36px;
+    min-height: calc(100svh - 40px);
+  }
+
+  .countdown-layout {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .clock-showcase {
+    flex: 0 0 132px;
+  }
+
+  .clock-img {
+    width: 132px;
+  }
+
+  .cd-box {
+    width: 88px;
+    padding: 16px 6px 14px;
+  }
+
+  .cd-num {
+    font-size: 2rem;
+  }
+
+  .polaroid-card {
+    width: 152px;
   }
 
   .bottom-footer {
@@ -2025,16 +2208,46 @@ button {
     width: 96px;
   }
 
-  .countdown-layout {
-    flex-direction: column;
+  .card-section {
+    min-height: 100svh;
+    padding: 14px 0;
+  }
+
+  .luxury-card {
+    padding: 60px 18px 28px;
+    min-height: calc(100svh - 32px);
+  }
+
+  .emerald-ribbon-header {
+    top: 12px;
+    padding: 5px 18px;
+    font-size: 0.98rem;
+    max-width: calc(100% - 24px);
+  }
+
+  .clock-showcase {
+    flex: 0 0 112px;
+  }
+
+  .clock-img {
+    width: 112px;
+  }
+
+  .countdown-boxes {
+    gap: 6px;
   }
 
   .cd-box {
-    width: 58px;
+    width: 62px;
+    padding: 12px 4px 10px;
   }
 
   .cd-num {
-    font-size: 1.45rem;
+    font-size: 1.5rem;
+  }
+
+  .cd-divider {
+    height: 40px;
   }
 
   .secret-surprise-layout,
@@ -2047,8 +2260,48 @@ button {
     align-items: center;
   }
 
+  .polaroid-row {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
   .polaroid-card {
-    width: 84px;
+    width: 96px;
+    padding: 6px 6px 8px;
+  }
+
+  .polaroid-card span {
+    font-size: 0.84rem;
+  }
+
+  .envelope-body {
+    width: 176px;
+    height: 110px;
+  }
+
+  .envelope-flap {
+    height: 64px;
+  }
+
+  .envelope-fold-bottom {
+    height: 60px;
+  }
+
+  .giftbox-stage {
+    flex: 0 0 156px;
+  }
+
+  .giftbox-img {
+    width: 152px;
+  }
+
+  .vinyl-wrap {
+    flex: 0 0 124px;
+  }
+
+  .vinyl-disc {
+    width: 122px;
+    height: 122px;
   }
 
   .lightbox-frame {
@@ -2063,6 +2316,26 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .scroll-reveal,
+  .card-section .emerald-ribbon-header,
+  .card-section .clock-showcase,
+  .card-section .envelope-visual,
+  .card-section .giftbox-stage,
+  .card-section .vinyl-wrap,
+  .card-section .celebrate-title,
+  .card-section .countdown-boxes,
+  .card-section .card-script-caption,
+  .card-section .gold-pill-btn,
+  .card-section .secret-surprise-copy,
+  .card-section .player-info-col,
+  .card-section .celebrate-subtitle,
+  .card-section .memories-layout .dark-gold-pill-btn,
+  .card-section .polaroid-card {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
